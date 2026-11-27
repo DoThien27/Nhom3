@@ -18,7 +18,7 @@ def api_call(method, path, body=None):
         return {'success': False, 'error': e.read().decode()[:200], 'code': e.code}
 
 # 1. Login
-res = api_call('POST', '/auth/login', {'username': 'admin', 'password': 'Admin@123'})
+res = api_call('POST', '/auth/login', {'username': 'admin', 'password': 'admin123'})
 print('LOGIN:', res.get('success'))
 
 # 2. Them hoi vien moi (INSERT - khong REPLACE INTO)

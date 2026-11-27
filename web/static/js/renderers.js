@@ -540,19 +540,19 @@ window.loadBillingFilter = () => {
   const m = document.getElementById('bill-m').value;
   const y = document.getElementById('bill-y').value;
   if (!m || !y) return showToast('Vui lòng chọn tháng và năm', 'error');
-  PAGE_RENDERERS['billing'](document.getElementById('app-content'), {month: `${y}-${m}`});
+  PAGE_RENDERERS['billing'](document.getElementById('page-content'), {month: `${y}-${m}`});
 };
 window.clearBillingFilter = () => {
-  PAGE_RENDERERS['billing'](document.getElementById('app-content'));
+  PAGE_RENDERERS['billing'](document.getElementById('page-content'));
 };
 window.loadReportsFilter = () => {
   const m = document.getElementById('rep-m').value;
   const y = document.getElementById('rep-y').value;
   if (!m || !y) return showToast('Vui lòng chọn tháng và năm', 'error');
-  PAGE_RENDERERS['reports'](document.getElementById('app-content'), {month: `${y}-${m}`});
+  PAGE_RENDERERS['reports'](document.getElementById('page-content'), {month: `${y}-${m}`});
 };
 window.clearReportsFilter = () => {
-  PAGE_RENDERERS['reports'](document.getElementById('app-content'));
+  PAGE_RENDERERS['reports'](document.getElementById('page-content'));
 };
 
 PAGE_RENDERERS['billing'] = async (c, args={}) => {
@@ -1005,7 +1005,7 @@ window.manageEnrollment = async function(cl) {
     return (a.fullName||'').localeCompare(b.fullName||'');
   });
 
-  openModal(`<div class="p-8"><h3 class="text-xl font-bold text-white uppercase mb-2">${escHtml(cl.name)}</h3><p class="text-slate-500 text-xs mb-4">${enrolled.length}/${cl.capacity} học viên</p>
+  openModal(`<div class="p-8"><h3 class="text-xl font-bold text-white uppercase mb-2">${escHtml(cl.name || cl.ten)}</h3><p class="text-slate-500 text-xs mb-4">${enrolled.length}/${cl.capacity || cl.suc_chua} học viên</p>
     <div class="relative mb-4">
       <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
       <input type="text" class="form-input pl-11 focus:ring-primary-500 focus:border-primary-500" placeholder="Tìm tên hoặc SĐT..." onkeyup="filterModalMembers('enroll-list', this.value)">
@@ -1026,11 +1026,11 @@ window.manageEnrollment = async function(cl) {
 }
 window.enrollMember = async function(classId, memberId) {
   const res = await API.post(`/api/classes/${classId}/enroll`, { memberId });
-  if (res.success) { showToast('Đã đăng ký!', 'success'); manageEnrollment({id:classId, ten:window._lastEnrollClass?.ten, suc_chua:window._lastEnrollClass?.suc_chua}); } else showToast(res.error, 'error');
+  if (res.success) { showToast('Đã đăng ký!', 'success'); manageEnrollment({id:classId, name:window._lastEnrollClass?.name, capacity:window._lastEnrollClass?.capacity}); } else showToast(res.error, 'error');
 }
 window.unenrollMember = async function(class_id, member_id) {
   const res = await API.delete(`/api/classes/${class_id}/enroll/${member_id}`);
-  if (res.success) { showToast('Đã xóa!', 'success'); manageEnrollment({id:class_id, ten:window._lastEnrollClass?.ten, suc_chua:window._lastEnrollClass?.suc_chua}); } else showToast(res.error, 'error');
+  if (res.success) { showToast('Đã xóa!', 'success'); manageEnrollment({id:class_id, name:window._lastEnrollClass?.name, capacity:window._lastEnrollClass?.capacity}); } else showToast(res.error, 'error');
 }
 
 /* ─── PLANS ─────────────────────────────────────────────────────────────────── */
@@ -1847,7 +1847,7 @@ PAGE_RENDERERS['pt_work'] = async (c) => {
         if (!s.attendance) {
            actionBtn = `<button onclick="ptCheckIn('${s.classId || ''}')" class="btn-primary py-1.5 px-4 flex items-center gap-2 text-sm"><i data-lucide="log-in" class="w-3.5 h-3.5"></i> Check-in</button>`;
         } else if (!s.attendance.checkOut) {
-           actionBtn = `<button onclick="ptCheckOut('${s.attendance.id}')" class="btn-danger py-1.5 px-4 flex items-center gap-2 text-sm"><i data-lucide="log-out" class="w-3.5 h-3.5"></i> Check-out</button>`;
+           actionBtn = `<button onclick="ptCheckOut('${s.attendance.id}')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-1.5 px-4 rounded-xl shadow-lg flex items-center gap-2 text-sm transition-all active:scale-95"><i data-lucide="log-out" class="w-3.5 h-3.5"></i> Check-out</button>`;
         } else {
            actionBtn = `<span class="text-xs text-green-400 font-bold bg-green-400/10 px-3 py-1.5 rounded-lg border border-green-400/20"><i data-lucide="check" class="w-3.5 h-3.5 inline"></i> Đã hoàn thành</span>`;
         }

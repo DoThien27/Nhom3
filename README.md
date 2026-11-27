@@ -4,6 +4,19 @@ Hệ thống quản lý câu lạc bộ thể thao full-stack: **Flask** (backen
 
 ---
 
+## 📸 Giao diện minh họa
+
+### 1. Đăng nhập hệ thống
+![Giao diện đăng nhập](images/login_ui.jpg)
+
+### 2. Dashboard tổng quan & Biểu đồ doanh thu
+![Dashboard tổng quan](images/dashboard_ui.png)
+
+### 3. Quản lý Hội viên
+![Quản lý hội viên](images/members_ui.png)
+
+---
+
 ## 📋 Yêu cầu hệ thống
 
 | Phần mềm | Phiên bản |

@@ -68,15 +68,16 @@ def generate_sequential_id(table, prefix, id_col='id'):
         """
         cur.execute(sql, (f"{prefix}%", plen + 1))
         row = cur.fetchone()
+        new_id = f"{prefix}001"
         if row and row[id_col]:
             last_id = row[id_col]
             num_str = last_id[plen:]
             if num_str.isdigit():
                 next_num = int(num_str) + 1
                 pad_len = max(len(num_str), 3)
-                return f"{prefix}{next_num:0{pad_len}d}"
+                new_id = f"{prefix}{next_num:0{pad_len}d}"
         cur.close()
-        return f"{prefix}001"
+        return new_id
     except Exception as e:
         print(f"Error generating ID for {table}: {e}")
         import uuid
